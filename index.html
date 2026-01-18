@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figma Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-text">GTG</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#">Home</a>
+                <a href="#about">About</a>
+                <a href="#shop">Products</a>
+                <a href="#inspiration">Inspiration</a>
+                <a href="#">Blog</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <button class="search-btn" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <a href="#shop" class="btn btn-primary btn-sm">Shop Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <!-- Grass background -->
+            <img src="assets/hero_bg.png" alt="Grass Field" class="bg-img">
+        </div>
+        <div class="container hero-content">
+            <div class="hero-text-block">
+                <div class="hero-badge">
+                    <span class="icon">🌿</span>
+                    <span>100% All Natural Ingredients</span>
+                </div>
+                <h1>Live your best life.</h1>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-num">10x</span>
+                        <span class="stat-label">Longer</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">9</span>
+                        <span class="stat-label">Ingredients</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">20K+</span>
+                        <span class="stat-label">Happy Customers</span>
+                    </div>
+                </div>
+                <a href="#shop" class="btn btn-primary hero-cta">Explore</a>
+            </div>
+            <!-- Floating bottle in grass -->
+            <div class="hero-bottle">
+                <img src="assets/bottle_main.png" alt="Perfume in Grass">
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Selection Section -->
+    <section class="pro-product-section" id="shop">
+        <div class="container product-grid">
+            <!-- Left: Visuals -->
+            <div class="product-visual">
+                <div class="main-image-container">
+                    <img id="main-product-img" src="assets/bottle_main.png" alt="Perfume Bottle">
+                </div>
+                <div class="image-thumbnails">
+                    <img src="assets/bottle_main.png" class="thumb active" onclick="changeImage(this)">
+                    <img src="assets/bottle_lavender.png" class="thumb" onclick="changeImage(this)">
+                    <img src="assets/bottle_rose.png" class="thumb" onclick="changeImage(this)">
+                    <img src="assets/bottle_citrus.png" class="thumb" onclick="changeImage(this)">
+                </div>
+            </div>
+
+            <!-- Right: Info -->
+            <div class="product-info">
+                <h2>GTG Perfumes</h2>
+                <div class="rating-block">
+                    <span class="stars">★★★★★</span>
+                    <span class="review-count">4.9/5 (2000+ reviews)</span>
+                </div>
+
+                <div class="subscription-options">
+                    <div class="sub-header">Select Plan</div>
+
+                    <!-- Single Subscription -->
+                    <div class="sub-card active" onclick="selectOption('single')" id="card-single">
+                        <div class="card-top">
+                            <div class="radio-check"></div>
+                            <div>
+                                <div class="plan-title">Single Subscription</div>
+                                <div class="plan-desc">1 Bottle / Month</div>
+                            </div>
+                            <div class="price-block">
+                                <span class="current-price">$99.99</span>
+                                <del>$146</del>
+                            </div>
+                        </div>
+
+                        <!-- Collapsible Content -->
+                        <div class="card-content">
+                            <div class="fragrance-picker-label">Select Fragrance</div>
+                            <div class="fragrance-grid">
+                                <div class="fragrance-option selected" title="Original"
+                                    onclick="selectFragrance(this, 'original')">
+                                    <div class="f-color" style="background: #E6E6FA"></div>
+                                    <span>Original</span>
+                                </div>
+                                <div class="fragrance-option" title="Lavender"
+                                    onclick="selectFragrance(this, 'lavender')">
+                                    <div class="f-color" style="background: #D8BFD8"></div>
+                                    <span>Lavender</span>
+                                </div>
+                                <div class="fragrance-option" title="Rose" onclick="selectFragrance(this, 'rose')">
+                                    <div class="f-color" style="background: #FFB6C1"></div>
+                                    <span>Rose</span>
+                                </div>
+                                <div class="fragrance-option" title="Citrus" onclick="selectFragrance(this, 'citrus')">
+                                    <div class="f-color" style="background: #FFA07A"></div>
+                                    <span>Citrus</span>
+                                </div>
+                            </div>
+                            <div class="benefits-text">
+                                <p>✓ 1 Bottle Shipped Monthly</p>
+                                <p>✓ Free Sampler Included</p>
+                            </div>
+                        </div>
+                        <div class="popular-badge">Most Popular</div>
+                    </div>
+
+                    <!-- Double Subscription -->
+                    <div class="sub-card" onclick="selectOption('double')" id="card-double">
+                        <div class="card-top">
+                            <div class="radio-check"></div>
+                            <div>
+                                <div class="plan-title">Double Subscription</div>
+                                <div class="plan-desc">2 Bottles / Month</div>
+                            </div>
+                            <div class="price-block">
+                                <span class="current-price">$169.99</span>
+                                <del>$292</del>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="total-bar">
+                    <span>Total Amount:</span>
+                    <span id="total-price">$99.99</span>
+                </div>
+                <button class="btn btn-primary btn-block btn-lg">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section (Our Collection) -->
+    <section class="features-section" id="inspiration">
+        <div class="container feature-grid">
+            <div class="feature-content">
+                <h3>Our Collection</h3>
+
+                <div class="accordion-simple">
+                    <div class="acc-item">
+                        <div class="acc-head">
+                            <span>Signature Scents</span>
+                            <span>+</span>
+                        </div>
+                    </div>
+                    <div class="acc-item open">
+                        <div class="acc-head">
+                            <span>Signature Scents</span>
+                            <span>-</span>
+                        </div>
+                        <div class="acc-body">
+                            Explore our top-rated perfumes loved by thousands.
+                        </div>
+                    </div>
+                    <div class="acc-item">
+                        <div class="acc-head">
+                            <span>Signature Scents</span>
+                            <span>+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="feature-image">
+                <img src="assets/lifestyle.png" alt="Hands holding perfume">
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Stats Bar -->
+    <section class="stats-bar">
+        <div class="container stats-grid">
+            <div class="stat-item">
+                <h3>84%</h3>
+                <p>Improvement in Mood</p>
+            </div>
+            <div class="stat-item">
+                <h3>98%</h3>
+                <p>Natural Ingredients</p>
+            </div>
+            <div class="stat-item">
+                <h3>20K+</h3>
+                <p>Happy Customers</p>
+            </div>
+            <div class="stat-item">
+                <h3>99%</h3>
+                <p>Would Recommend</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="comparison-section" id="about">
+        <div class="container">
+            <h3>Why GTG is the #1 Choice</h3>
+            <div class="responsive-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>
+                                <div class="comp-header-img">
+                                    <img src="assets/bottle_main.png" alt="">
+                                    <img src="assets/bottle_rose.png" alt="">
+                                    <img src="assets/bottle_citrus.png" alt="">
+                                    <img src="assets/bottle_lavender.png" alt="">
+                                </div>
+                                GTG
+                            </th>
+                            <th>Others</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Premium Quality</td>
+                            <td><span class="check">✔</span></td>
+                            <td><span class="cross">✘</span></td>
+                        </tr>
+                        <tr>
+                            <td>Eco-Friendly</td>
+                            <td><span class="check">✔</span></td>
+                            <td><span class="cross">✘</span></td>
+                        </tr>
+                        <tr>
+                            <td>Free Shipping</td>
+                            <td><span class="check">✔</span></td>
+                            <td><span class="cross">✘</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="logo-text white">GTG</div>
+                    <ul class="footer-nav">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Facebook">Fb</a>
+                    <a href="#" aria-label="Twitter">Tw</a>
+                    <a href="#" aria-label="Instagram">Ig</a>
+                </div>
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-bottom">
+                <div class="footer-links-col">
+                    <h4>Help</h4>
+                    <a href="#">Shipping</a>
+                    <a href="#">Returns</a>
+                    <a href="#">FAQ</a>
+                </div>
+                <div class="footer-links-col" id="contact">
+                    <h4>Contact</h4>
+                    <a href="mailto:support@gtg.com">support@gtg.com</a>
+                    <a href="tel:+1234567890">+1 234 567 890</a>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Subscribe</h4>
+                    <p>Get the latest updates and offers.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2024 GTG Perfumes. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
